@@ -81,6 +81,11 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
 .rows.many .row{padding:8px 0}
 .rows.many .row .who{font-size:22px}
 .rows.many .row .sw{height:34px}
+.wtabs button{font-size:15px;padding:4px 14px}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wchip{display:inline-flex;align-items:center;gap:6px;font:600 13px Barlow,sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.wchip.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.wchip:focus-visible,.wtabs button:focus-visible{outline:3px solid var(--seam);outline-offset:2px}
 .match{margin-bottom:12px;padding:16px 18px}
 .mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .teams{font-family:var(--cond);font-size:22px;font-weight:600;margin-top:2px}
@@ -122,7 +127,7 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
   <div class="tiles" id="tiles"></div>
 
   <div class="card chart-card">
-    <div class="chart-title">The worm: best-<span class="bn"></span> total after each matchday</div>
+    <div class="chart-title">The race, matchday by matchday</div>
     <div id="chart"></div>
   </div>
 
@@ -304,28 +309,71 @@ function main(D){
   (function chart(){
     const P = D.daily, el = $("chart");
     if (!P.length) { el.innerHTML = '<div class="lead">No matches scored yet.</div>'; return; }
-    const W=720, H=240, L=44, R=20, T=10, B=34;
-    const val = (r,o) => Number(r[o + " total"]) || 0;
-    const max = Math.max(1, ...P.flatMap(r => OWN.map(o => val(r,o))));
-    const x = i => L + (P.length === 1 ? (W-L-R)/2 : i*(W-L-R)/(P.length-1));
-    const y = v => T + (H-T-B)*(1 - v/max);
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:290px">`;
-    for (let k=0; k<=4; k++) {
-      const v = max*k/4;
-      s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/>`;
-      s += `<text x="${L-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#6b7280">${Math.round(v)}</text>`;
+    const tot = (r,o) => Number(r[o + " total"]) || 0;
+    // position of each drafter after each matchday (1 = top); ties keep the same order as before
+    const posAt = P.map(r => { const order = [...OWN].sort((a,b) => tot(r,b) - tot(r,a)); const m = {}; order.forEach((o,i) => m[o] = i+1); return m; });
+    const leadAt = P.map(r => Math.max(...OWN.map(o => tot(r,o))));
+    const MODES = {
+      pos:  {label: "Positions",     help: "Where each drafter stood after every matchday. 1st at the top.", v: (i,o) => posAt[i][o], fmt: v => ordinal(v)},
+      gap:  {label: "Gap to leader", help: "How many points behind the leader each drafter was. The leader sits on the top line.", v: (i,o) => tot(P[i],o) - leadAt[i], fmt: v => v === 0 ? "leader" : f1(v)},
+      pts:  {label: "Points",        help: "Best-" + D.best_n + " total after every matchday.", v: (i,o) => tot(P[i],o), fmt: v => f1(v)},
+    };
+    let mode = "pos", focus = null;
+    function ordinal(n){ const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
+
+    function draw(){
+      const M = MODES[mode], W=760, H=300, L=46, R=150, T=14, B=36;
+      const vals = P.flatMap((r,i) => OWN.map(o => M.v(i,o)));
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      if (mode === "pos") { lo = 1; hi = OWN.length; }
+      if (mode === "gap") hi = 0;
+      if (hi === lo) hi = lo + 1;
+      const x = i => L + (P.length === 1 ? (W-L-R)/2 : i*(W-L-R)/(P.length-1));
+      const y = mode === "pos" ? v => T + (H-T-B)*(v-1)/(OWN.length-1 || 1) : v => T + (H-T-B)*(1 - (v-lo)/(hi-lo));
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:340px" role="img" aria-label="${M.label} chart">`;
+      // grid
+      const ticks = mode === "pos" ? OWN.map((_,i) => i+1) : [0,1,2,3,4].map(k => lo + (hi-lo)*k/4);
+      ticks.forEach(v => {
+        s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEFEA"/>`;
+        s += `<text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#6b7280">${mode === "pos" ? ordinal(v) : Math.round(v)}</text>`;
+      });
+      const step = Math.ceil(P.length/10);
+      P.forEach((r,i) => { if (i%step===0 || i===P.length-1) {
+        s += `<text x="${x(i)}" y="${H-18}" font-size="10.5" text-anchor="middle" fill="#374151" font-weight="600">MD${r.matchday}</text>`;
+        s += `<text x="${x(i)}" y="${H-5}" font-size="9.5" text-anchor="middle" fill="#6b7280">${fmtDate(r.date)}</text>`; } });
+      // lines: faded ones first, focused one last so it sits on top
+      const order = [...OWN].sort((a,b) => (a === focus) - (b === focus));
+      order.forEach(o => {
+        const c = colorOf[o], dim = focus && o !== focus, w = o === focus ? 4.5 : 2.5;
+        s += `<g opacity="${dim ? 0.15 : 1}" data-o="${o}" style="cursor:pointer">`;
+        s += `<polyline points="${P.map((r,i) => x(i)+","+y(M.v(i,o))).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+        P.forEach((r,i) => s += `<circle cx="${x(i)}" cy="${y(M.v(i,o))}" r="${o === focus ? 4.5 : 3.2}" fill="${c}"><title>${o}, MD${r.matchday} (${fmtDate(r.date)}): ${M.fmt(M.v(i,o))}, ${f1(tot(r,o))} pts</title></circle>`);
+        s += `</g>`;
+      });
+      // name labels at the right end, pushed apart so they never overlap
+      const last = P.length - 1;
+      const labs = OWN.map(o => ({o, y: y(M.v(last,o))})).sort((a,b) => a.y - b.y);
+      const gapMin = 15;
+      for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i-1].y < gapMin) labs[i].y = labs[i-1].y + gapMin;
+      const over = labs.length ? labs[labs.length-1].y - (H-B) : 0;
+      if (over > 0) labs.forEach(l => l.y -= over);
+      labs.forEach(l => {
+        const dim = focus && l.o !== focus, ty = y(M.v(last,l.o));
+        s += `<g opacity="${dim ? 0.3 : 1}" data-o="${l.o}" style="cursor:pointer">`
+          + `<line x1="${x(last)+5}" y1="${ty}" x2="${W-R+8}" y2="${l.y}" stroke="${colorOf[l.o]}" stroke-width="1" opacity=".6"/>`
+          + `<text x="${W-R+12}" y="${l.y+4}" font-size="12.5" font-weight="${l.o === focus ? 700 : 600}" fill="${colorOf[l.o]}">${l.o}</text>`
+          + `<text x="${W-8}" y="${l.y+4}" font-size="11.5" text-anchor="end" fill="#4B5563">${f1(tot(P[last],l.o))}</text></g>`;
+      });
+      s += "</svg>";
+      const tabs = Object.entries(MODES).map(([k,m]) => `<button data-m="${k}" class="${k === mode ? "on" : ""}">${m.label}</button>`).join("");
+      const ranked = [...OWN].sort((a,b) => tot(P[last],b) - tot(P[last],a));
+      const chips = ranked.map((o,i) => `<button class="wchip ${o === focus ? "on" : ""}" data-o="${o}" style="--c:${colorOf[o]}"><i class="sw" style="background:${colorOf[o]}"></i>${ordinal(i+1)} ${o}</button>`).join("");
+      el.innerHTML = `<div class="tabs wtabs">${tabs}</div><div class="hint" style="margin:0 2px 6px">${M.help}</div>` + s
+        + `<div class="wchips">${chips}</div><div class="hint">Tap a name (or a line) to highlight that drafter. Tap again to show everyone.</div>`;
+      el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+      el.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { focus = focus === b.dataset.o ? null : b.dataset.o; draw(); });
     }
-    const step = Math.ceil(P.length/10);
-    P.forEach((r,i) => { if (i%step===0 || i===P.length-1) {
-      s += `<text x="${x(i)}" y="${H-18}" font-size="10.5" text-anchor="middle" fill="#374151" font-weight="600">MD${r.matchday}</text>`;
-      s += `<text x="${x(i)}" y="${H-5}" font-size="9.5" text-anchor="middle" fill="#6b7280">${fmtDate(r.date)}</text>`; } });
-    OWN.forEach(o => {
-      const c = colorOf[o];
-      s += `<polyline points="${P.map((r,i) => x(i)+","+y(val(r,o))).join(" ")}" fill="none" stroke="${c}" stroke-width="3"/>`;
-      P.forEach((r,i) => s += `<circle cx="${x(i)}" cy="${y(val(r,o))}" r="3.5" fill="${c}"><title>${o}, MD${r.matchday} (${fmtDate(r.date)}): ${f1(val(r,o))}</title></circle>`);
-    });
-    const lastR = P[P.length-1];
-    el.innerHTML = s + "</svg>" + `<div class="legend">${[...OWN].sort((a,b) => val(lastR,b) - val(lastR,a)).map(o => `<span><i class="sw" style="background:${colorOf[o]}"></i>${o} ${f1(val(lastR,o))}</span>`).join("")}</div>`;
+    draw();
   })();
 
   /* next matchday preview: one card per match, players grouped by drafter */
