@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ILT20 Season 5 Fantasy</title>
+<title>SMAT 2026-27 Fantasy · Ninad vs Rishabh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -77,38 +77,8 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
 .hint{font-size:12px;color:var(--mute);margin:6px 2px}
 .chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;margin:2px 4px 2px 0;background:#E9F0E7;border:1px solid #D5E0D3}
 .win{font-weight:700}
-.rows.many .num{font-size:44px;min-width:3em}
-.rows.many .row{padding:8px 0}
-.rows.many .row .who{font-size:22px}
-.rows.many .row .sw{height:34px}
-.wtabs button{font-size:15px;padding:4px 14px}
-.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.wchip{display:inline-flex;align-items:center;gap:6px;font:600 13px Barlow,sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
-.wchip.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
-.wchip:focus-visible,.wtabs button:focus-visible{outline:3px solid var(--seam);outline-offset:2px}
-.match{margin-bottom:12px;padding:16px 18px}
-.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.teams{font-family:var(--cond);font-size:22px;font-weight:600;margin-top:2px}
-.teams .vs{font-weight:400;color:var(--mute);font-size:17px;margin:0 4px}
-.tag{font-family:Barlow,sans-serif;font-size:11px;background:var(--seam);color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle}
-.share{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:12px 0 14px;gap:2px}
-.grp{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;align-items:start}
-.gname{display:flex;align-items:center;gap:7px;font-weight:600;padding-top:3px}
-.gname .cnt{margin-left:auto;font-family:var(--cond);font-size:18px;font-variant-numeric:tabular-nums}
-.gname.none{opacity:.45}
-.gps{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:8px;border-bottom:1px solid #EEF2EC}
-.pchip{background:#F1F5EF;border:1px solid #DDE6DB;border-radius:6px;padding:3px 9px;font-size:13px}
-.bw td{vertical-align:top;padding:10px}
-.bchip{display:inline-flex;flex-direction:column;border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;font-size:13px;border:1px solid;min-width:150px}
-.bchip em{font-style:normal;font-size:12px;margin-top:1px}
-.bchip small{font-size:11px;color:var(--mute)}
-.bchip.close{background:#E6F4EA;border-color:#9FD0AE}.bchip.close em{color:#1F7A3A}
-.bchip.near{background:#FFF4DE;border-color:#EDC77A}.bchip.near em{color:#9A6400}
-.bchip.far{background:#F1F3F1;border-color:#D7DDD6}.bchip.far em{color:var(--mute)}
-@media (max-width:600px){.grp{grid-template-columns:1fr}.gname{padding-top:0}.gps{border-bottom:0}}
 @media (max-width:600px){
   .row .num{font-size:44px}
-  .rows.many .num{font-size:34px}
   .row .who{font-size:22px}
   .board h1{font-size:22px}
 }
@@ -117,7 +87,7 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
 <body>
 <header class="board">
   <div class="board-in">
-    <h1>ILT20 Season 5 Fantasy League</h1>
+    <h1>SMAT 2026-27 Fantasy: Ninad vs Rishabh</h1>
     <div id="sub"></div>
     <div class="rows" id="cards"></div>
   </div>
@@ -127,7 +97,7 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
   <div class="tiles" id="tiles"></div>
 
   <div class="card chart-card">
-    <div class="chart-title">The race, matchday by matchday</div>
+    <div class="chart-title">The worm: best-<span class="bn"></span> total after each matchday</div>
     <div id="chart"></div>
   </div>
 
@@ -148,7 +118,7 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
   <div class="hint">🔥 = top 3 in form across both teams. ❄️ = played at least twice in the last 3 matchdays but scored 5 points or fewer.</div>
 
   <h2>Bench watch: the fight for the top <span class="bn"></span></h2>
-  <div id="bench"></div>
+  <div class="two" id="bench"></div>
 
   <h2>Squads</h2>
   <div class="tabs" id="tabs"></div>
@@ -169,7 +139,7 @@ tr.detail>td{background:#F7FAF6;padding:10px 14px}
 
 <script>
 // ===== THE ONLY LINE YOU EDIT: your Google Sheet id (the long code in the sheet's address, between /d/ and /edit) =====
-const SHEET_ID = "15Oh2YrAg9-4fa8-DS_4psfPPqZUgiyvkWcrs9hj7OnI";
+const SHEET_ID = "1ar8K2553KRXhEPibi66KloJ-qM38R7wuHKbb7I-B48s";
 // ======================================================================================================================
 const TABS = ["Info", "Players", "Games", "Daily", "Fixtures"];
 const STATS = ["dots","wickets","fours","sixes","catches","runout_shared","runout_direct","stumpings",
@@ -178,7 +148,7 @@ const CAT = ["Dots","Wickets","Fours","Sixes","Catches","Run-outs","Stumpings"];
 const CAT_COUNT = {"Dots": s => s.dots, "Wickets": s => s.wickets, "Fours": s => s.fours, "Sixes": s => s.sixes,
                    "Catches": s => s.catches, "Run-outs": s => s.runout_direct + s.runout_shared, "Stumpings": s => s.stumpings};
 const COL = {"Dots":"#94A39A","Wickets":"#D64545","Fours":"#3B82C4","Sixes":"#E0A21B","Catches":"#2F8F5B","Run-outs":"#8B5CF6","Stumpings":"#D9668F"};
-const OWNER_COL = ["#1E4E8C","#9B2335","#2F8F5B","#C77C02","#6D3FA8","#0F7C8C","#C2410C","#4B5563"];
+const OWNER_COL = ["#1E4E8C","#9B2335","#2F8F5B","#E0A21B"];   // Ninad: cap navy, Rishabh: maroon
 const $ = id => document.getElementById(id);
 const f1 = x => (Math.round((x||0)*10)/10).toLocaleString("en-IN");
 const ov = b => Math.floor(b/6) + "." + (b%6);
@@ -254,7 +224,7 @@ function main(D){
   const mdOf = {}; MD.forEach(m => mdOf[m.date] = m.n);
   const mdLabel = d => mdOf[d] ? `MD${mdOf[d]} · ${fmtDate(d)}` : fmtDate(d);
 
-  $("sub").textContent = `${MD.length} matchdays, ${D.matches_scored} matches counted (match 1 excluded). Team score is the best ${D.best_n} players. Updated ${D.updated}.`;
+  $("sub").textContent = `${MD.length} matchdays, ${D.matches_scored} Elite matches. Team score is the best ${D.best_n} players. Updated ${D.updated}.`;
   document.querySelectorAll(".bn").forEach(e => e.textContent = D.best_n);
   const legendHTML = CAT.map(c => `<span><i class="sw" style="background:${COL[c]}"></i>${c}</span>`).join("");
   $("legend").innerHTML = legendHTML;
@@ -270,7 +240,6 @@ function main(D){
 
   /* leaderboard cards */
   const ranked = [...D.owners].sort((a,b) => b.best - a.best);
-  if (ranked.length > 3) $("cards").classList.add("many");
   $("cards").innerHTML = ranked.map((o,i) => {
     let note = "";
     if (ranked.length > 1) note = i === 0 ? (o.best === ranked[1].best ? "Level" : `Leads by ${f1(o.best - ranked[1].best)}`) : `Trails by ${f1(ranked[0].best - o.best)}`;
@@ -282,10 +251,10 @@ function main(D){
       <div class="num" aria-label="${o.name} best-${D.best_n} total">${f1(o.best)}</div></div>`;
   }).join("");
 
-  /* race tiles */
+  /* race tiles: lead changes, biggest lead, best matchday, points per appearance */
   (function tiles(){
     const t = [];
-    let changes = 0, last = null, big = {v: 0}, bestDay = {v: -1};
+    let changes = 0, last = null, big = {v: 0};
     D.daily.forEach(r => {
       const tot = OWN.map(o => Number(r[o + " total"]) || 0);
       const s = [...tot].sort((a,b) => b - a), mx = s[0];
@@ -295,13 +264,18 @@ function main(D){
         last = leaders[0];
         if (s.length > 1 && mx - s[1] > big.v) big = {v: mx - s[1], who: leaders[0], md: r.matchday};
       }
-      OWN.forEach(o => { const v = Number(r[o + " day"]) || 0; if (v > bestDay.v) bestDay = {v, who: o, md: r.matchday}; });
     });
-    const ppa = D.owners.map(o => { const a = sum(o.players, p => p.matches); return {o: o.name, v: a ? o.all / a : 0}; }).sort((a,b) => b.v - a.v)[0];
     t.push(`<div class="tile"><div class="k">Lead changes</div><div class="v">${changes}</div><div class="s">over ${MD.length} matchdays</div></div>`);
     t.push(`<div class="tile"><div class="k">Biggest lead</div><div class="v">${big.who ? f1(big.v) : "–"}</div><div class="s">${big.who ? `${big.who}, after MD${big.md}` : "no lead yet"}</div></div>`);
-    t.push(`<div class="tile"><div class="k">Best single matchday</div><div class="v">${bestDay.v > 0 ? "+" + f1(bestDay.v) : "–"}</div><div class="s">${bestDay.v > 0 ? `${bestDay.who}, MD${bestDay.md}` : ""}</div></div>`);
-    t.push(`<div class="tile"><div class="k">Most points per appearance</div><div class="v">${ppa && ppa.v ? f1(ppa.v) : "–"}</div><div class="s">${ppa && ppa.v ? ppa.o : ""}</div></div>`);
+    OWN.forEach(o => {
+      let best = {v: -1};
+      D.daily.forEach(r => { const v = Number(r[o + " day"]) || 0; if (v > best.v) best = {v, md: r.matchday, date: r.date}; });
+      t.push(`<div class="tile"><div class="k">${o}'s best matchday</div><div class="v" style="color:${colorOf[o]}">${best.v >= 0 ? "+" + f1(best.v) : "–"}</div><div class="s">${best.md ? `MD${best.md} · ${fmtDate(best.date)}` : ""}</div></div>`);
+    });
+    D.owners.forEach(o => {
+      const apps = sum(o.players, p => p.matches), played = o.players.filter(p => p.matches > 0).length;
+      t.push(`<div class="tile"><div class="k">${o.name}: pts per appearance</div><div class="v" style="color:${colorOf[o.name]}">${apps ? f1(o.all / apps) : "–"}</div><div class="s">${apps} appearances · ${played}/${o.players.length} have played</div></div>`);
+    });
     $("tiles").innerHTML = t.join("");
   })();
 
@@ -309,113 +283,71 @@ function main(D){
   (function chart(){
     const P = D.daily, el = $("chart");
     if (!P.length) { el.innerHTML = '<div class="lead">No matches scored yet.</div>'; return; }
-    const tot = (r,o) => Number(r[o + " total"]) || 0;
-    // position of each drafter after each matchday (1 = top); ties keep the same order as before
-    const posAt = P.map(r => { const order = [...OWN].sort((a,b) => tot(r,b) - tot(r,a)); const m = {}; order.forEach((o,i) => m[o] = i+1); return m; });
-    const leadAt = P.map(r => Math.max(...OWN.map(o => tot(r,o))));
-    const MODES = {
-      pos:  {label: "Positions",     help: "Where each drafter stood after every matchday. 1st at the top.", v: (i,o) => posAt[i][o], fmt: v => ordinal(v)},
-      gap:  {label: "Gap to leader", help: "How many points behind the leader each drafter was. The leader sits on the top line.", v: (i,o) => tot(P[i],o) - leadAt[i], fmt: v => v === 0 ? "leader" : f1(v)},
-      pts:  {label: "Points",        help: "Best-" + D.best_n + " total after every matchday.", v: (i,o) => tot(P[i],o), fmt: v => f1(v)},
-    };
-    let mode = "pos", focus = null;
-    function ordinal(n){ const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
-
-    function draw(){
-      const M = MODES[mode], W=760, H=300, L=46, R=150, T=14, B=36;
-      const vals = P.flatMap((r,i) => OWN.map(o => M.v(i,o)));
-      let lo = Math.min(...vals), hi = Math.max(...vals);
-      if (mode === "pos") { lo = 1; hi = OWN.length; }
-      if (mode === "gap") hi = 0;
-      if (hi === lo) hi = lo + 1;
-      const x = i => L + (P.length === 1 ? (W-L-R)/2 : i*(W-L-R)/(P.length-1));
-      const y = mode === "pos" ? v => T + (H-T-B)*(v-1)/(OWN.length-1 || 1) : v => T + (H-T-B)*(1 - (v-lo)/(hi-lo));
-      let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:340px" role="img" aria-label="${M.label} chart">`;
-      // grid
-      const ticks = mode === "pos" ? OWN.map((_,i) => i+1) : [0,1,2,3,4].map(k => lo + (hi-lo)*k/4);
-      ticks.forEach(v => {
-        s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#ECEFEA"/>`;
-        s += `<text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#6b7280">${mode === "pos" ? ordinal(v) : Math.round(v)}</text>`;
-      });
-      const step = Math.ceil(P.length/10);
-      P.forEach((r,i) => { if (i%step===0 || i===P.length-1) {
-        s += `<text x="${x(i)}" y="${H-18}" font-size="10.5" text-anchor="middle" fill="#374151" font-weight="600">MD${r.matchday}</text>`;
-        s += `<text x="${x(i)}" y="${H-5}" font-size="9.5" text-anchor="middle" fill="#6b7280">${fmtDate(r.date)}</text>`; } });
-      // lines: faded ones first, focused one last so it sits on top
-      const order = [...OWN].sort((a,b) => (a === focus) - (b === focus));
-      order.forEach(o => {
-        const c = colorOf[o], dim = focus && o !== focus, w = o === focus ? 4.5 : 2.5;
-        s += `<g opacity="${dim ? 0.15 : 1}" data-o="${o}" style="cursor:pointer">`;
-        s += `<polyline points="${P.map((r,i) => x(i)+","+y(M.v(i,o))).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-        P.forEach((r,i) => s += `<circle cx="${x(i)}" cy="${y(M.v(i,o))}" r="${o === focus ? 4.5 : 3.2}" fill="${c}"><title>${o}, MD${r.matchday} (${fmtDate(r.date)}): ${M.fmt(M.v(i,o))}, ${f1(tot(r,o))} pts</title></circle>`);
-        s += `</g>`;
-      });
-      // name labels at the right end, pushed apart so they never overlap
-      const last = P.length - 1;
-      const labs = OWN.map(o => ({o, y: y(M.v(last,o))})).sort((a,b) => a.y - b.y);
-      const gapMin = 15;
-      for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i-1].y < gapMin) labs[i].y = labs[i-1].y + gapMin;
-      const over = labs.length ? labs[labs.length-1].y - (H-B) : 0;
-      if (over > 0) labs.forEach(l => l.y -= over);
-      labs.forEach(l => {
-        const dim = focus && l.o !== focus, ty = y(M.v(last,l.o));
-        s += `<g opacity="${dim ? 0.3 : 1}" data-o="${l.o}" style="cursor:pointer">`
-          + `<line x1="${x(last)+5}" y1="${ty}" x2="${W-R+8}" y2="${l.y}" stroke="${colorOf[l.o]}" stroke-width="1" opacity=".6"/>`
-          + `<text x="${W-R+12}" y="${l.y+4}" font-size="12.5" font-weight="${l.o === focus ? 700 : 600}" fill="${colorOf[l.o]}">${l.o}</text>`
-          + `<text x="${W-8}" y="${l.y+4}" font-size="11.5" text-anchor="end" fill="#4B5563">${f1(tot(P[last],l.o))}</text></g>`;
-      });
-      s += "</svg>";
-      const tabs = Object.entries(MODES).map(([k,m]) => `<button data-m="${k}" class="${k === mode ? "on" : ""}">${m.label}</button>`).join("");
-      const ranked = [...OWN].sort((a,b) => tot(P[last],b) - tot(P[last],a));
-      const chips = ranked.map((o,i) => `<button class="wchip ${o === focus ? "on" : ""}" data-o="${o}" style="--c:${colorOf[o]}"><i class="sw" style="background:${colorOf[o]}"></i>${ordinal(i+1)} ${o}</button>`).join("");
-      el.innerHTML = `<div class="tabs wtabs">${tabs}</div><div class="hint" style="margin:0 2px 6px">${M.help}</div>` + s
-        + `<div class="wchips">${chips}</div><div class="hint">Tap a name (or a line) to highlight that drafter. Tap again to show everyone.</div>`;
-      el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
-      el.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { focus = focus === b.dataset.o ? null : b.dataset.o; draw(); });
+    const W=720, H=240, L=44, R=110, T=10, B=34;
+    const val = (r,o) => Number(r[o + " total"]) || 0;
+    const max = Math.max(1, ...P.flatMap(r => OWN.map(o => val(r,o))));
+    const x = i => L + (P.length === 1 ? (W-L-R)/2 : i*(W-L-R)/(P.length-1));
+    const y = v => T + (H-T-B)*(1 - v/max);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:290px">`;
+    for (let k=0; k<=4; k++) {
+      const v = max*k/4;
+      s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/>`;
+      s += `<text x="${L-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#6b7280">${Math.round(v)}</text>`;
     }
-    draw();
+    const step = Math.ceil(P.length/10);
+    P.forEach((r,i) => { if (i%step===0 || i===P.length-1) {
+      s += `<text x="${x(i)}" y="${H-18}" font-size="10.5" text-anchor="middle" fill="#374151" font-weight="600">MD${r.matchday}</text>`;
+      s += `<text x="${x(i)}" y="${H-5}" font-size="9.5" text-anchor="middle" fill="#6b7280">${fmtDate(r.date)}</text>`; } });
+    OWN.forEach(o => {
+      const c = colorOf[o];
+      s += `<polyline points="${P.map((r,i) => x(i)+","+y(val(r,o))).join(" ")}" fill="none" stroke="${c}" stroke-width="3"/>`;
+      P.forEach((r,i) => s += `<circle cx="${x(i)}" cy="${y(val(r,o))}" r="3.5" fill="${c}"><title>${o}, MD${r.matchday} (${fmtDate(r.date)}): ${f1(val(r,o))}</title></circle>`);
+      const lastV = val(P[P.length-1], o);
+      s += `<text x="${x(P.length-1)+8}" y="${y(lastV)+4}" font-size="12" font-weight="600" fill="${c}">${o} ${f1(lastV)}</text>`;
+    });
+    el.innerHTML = s + "</svg>";
   })();
 
-  /* next matchday preview: one card per match, players grouped by drafter */
+  /* next matchday preview */
   (function preview(){
     const F = D.fixtures || [], el = $("preview");
-    if (!F.length) { el.innerHTML = '<div class="card lead">No upcoming fixtures listed right now.</div>'; return; }
+    if (!F.length) { el.innerHTML = '<div class="card lead">No upcoming Elite fixtures listed right now.</div>'; return; }
     const next = F.map(f => f.date).filter(Boolean).sort()[0];
     const day = F.filter(f => f.date === next);
-    const plays = (p, f) => { const t = (p.team || "").toLowerCase(); return t && ((f.team1 || "").toLowerCase().includes(t) || (f.team2 || "").toLowerCase().includes(t)); };
-    let h = "";
+    const inMatch = (o, f) => D.owners.find(x => x.name === o).players.filter(p => p.team && (p.team === f.team1 || p.team === f.team2));
+    const counts = OWN.map(o => sum(day, f => inMatch(o, f).length));
+    let h = `<div class="tiles">` + OWN.map((o,i) => `<div class="tile"><div class="k">${o}: players in action</div><div class="v" style="color:${colorOf[o]}">${counts[i]}</div><div class="s">${fmtDate(next)} · ${day.length} matches</div></div>`).join("") + `</div>`;
+    h += `<div class="scroll"><table><tr><th class="l">Match</th><th class="l">Group</th>` + OWN.map(o => `<th class="l" style="color:${colorOf[o]}">${o}'s players</th>`).join("") + `</tr>`;
     day.forEach(f => {
-      const groups = OWN.map(o => ({o, ps: ALLP.filter(p => p.owner === o && plays(p, f))})).sort((a,b) => b.ps.length - a.ps.length);
-      const total = sum(groups, g => g.ps.length) || 1;
-      const live = f.status && f.status !== "PRE" ? `<span class="tag">${String(f.status).toLowerCase()}</span>` : "";
-      h += `<div class="card match"><div class="mhead"><div><span class="lead">${fmtDate(next)}</span><div class="teams">${f.team1 || "TBA"} <span class="vs">vs</span> ${f.team2 || "TBA"} ${live}</div></div>
-            <div class="lead">${sum(groups, g => g.ps.length)} drafted players in this match</div></div>
-            <div class="share" title="Share of drafted players in this match">${groups.filter(g => g.ps.length).map(g => `<div style="flex:${g.ps.length};background:${colorOf[g.o]}" title="${g.o}: ${g.ps.length}"></div>`).join("")}</div>
-            <div class="grp">${groups.map(g => `<div class="gname ${g.ps.length ? "" : "none"}"><i class="sw" style="background:${colorOf[g.o]}"></i>${g.o}<span class="cnt">${g.ps.length}</span></div>
-              <div class="gps">${g.ps.length ? g.ps.map(p => `<span class="pchip">${p.name}</span>`).join("") : '<span class="lead">no players in this match</span>'}</div>`).join("")}</div></div>`;
+      h += `<tr><td class="l"><b>${f.team1 || "TBA"}</b> vs <b>${f.team2 || "TBA"}</b>${f.status && f.status !== "PRE" ? ` <span class="lead">(${String(f.status).toLowerCase()})</span>` : ""}</td><td class="l lead">${f.stage || ""}</td>`
+        + OWN.map(o => `<td class="l wrapcell">${inMatch(o, f).map(p => `<span class="chip">${p.name}</span>`).join("") || '<span class="lead">–</span>'}</td>`).join("") + `</tr>`;
     });
-    el.innerHTML = h + `<div class="hint">Based on each player's franchise. A listed player may not make the playing XI.</div>`;
+    el.innerHTML = h + `</table></div><div class="hint">Based on each player's state team. Squads can change, so a listed player may not make the XI.</div>`;
   })();
 
-  /* matchday by matchday */
+  /* matchday by matchday, with each team's star */
   (function daily(){
     const L = D.daily;
     if (!L.length) { $("daily").innerHTML = '<tr><td class="l lead">No matches yet.</td></tr>'; return; }
-    const topOfDay = date => {
+    const star = (o, date) => {
       let best = null;
-      ALLP.forEach(p => p.games.forEach(g => { if (g.date === date && (!best || g.points > best.pts)) best = {name: p.name, owner: p.owner, pts: g.points}; }));
-      return best && best.pts > 0 ? `${best.name} <span class="lead">(${best.owner}) ${f1(best.pts)}</span>` : '<span class="lead">–</span>';
+      D.owners.find(x => x.name === o).players.forEach(p => p.games.forEach(g => {
+        if (g.date === date && (!best || g.points > best.pts)) best = {name: p.name, pts: g.points};
+      }));
+      return best && best.pts > 0 ? `${best.name} <span class="lead">${f1(best.pts)}</span>` : '<span class="lead">–</span>';
     };
     let h = '<tr><th class="l">Matchday</th><th>Matches</th>'
-      + OWN.map(o => `<th style="color:${colorOf[o]}">${o}</th>`).join("")
-      + '<th class="l">Leading after</th><th class="l">Top scorer of the day</th></tr>';
+      + OWN.map(o => `<th style="color:${colorOf[o]}">${o} that day</th>`).join("")
+      + OWN.map(o => `<th style="color:${colorOf[o]}">${o} total</th>`).join("")
+      + '<th class="l">Leading</th>' + OWN.map(o => `<th class="l" style="color:${colorOf[o]}">${o}'s star</th>`).join("") + '</tr>';
     [...L].reverse().forEach(r => {
       const tots = OWN.map(o => Number(r[o + " total"]) || 0);
       const s = [...tots].sort((a,b) => b - a), mx = s[0], second = s[1] ?? 0;
       const leader = OWN.length < 2 ? OWN[0] : (mx === second ? "level" : `${OWN[tots.indexOf(mx)]} by ${f1(mx - second)}`);
       h += `<tr><td class="l"><b>MD${r.matchday}</b> · ${fmtDate(r.date)}</td><td>${r.matches}</td>`
         + OWN.map(o => { const d = Number(r[o + " day"]) || 0; return `<td>${d > 0 ? "+" : ""}${f1(d)}</td>`; }).join("")
-        + `<td class="l">${leader}</td><td class="l">${topOfDay(r.date)}</td></tr>`;
+        + OWN.map(o => `<td><b>${f1(r[o + " total"])}</b></td>`).join("")
+        + `<td class="l">${leader}</td>` + OWN.map(o => `<td class="l">${star(o, r.date)}</td>`).join("") + `</tr>`;
     });
     $("daily").innerHTML = h;
   })();
@@ -461,23 +393,21 @@ function main(D){
     $("form").innerHTML = list.length ? h : '<tr><td class="l lead">No matches yet.</td></tr>';
   })();
 
-  /* bench watch: one row per drafter */
+  /* bench watch */
   (function bench(){
-    const N = D.best_n;
-    let h = `<div class="scroll"><table class="bw"><tr><th class="l">Drafter</th><th class="l">Last player who counts (#${N})</th><th class="l">On the bench, and what they need to break in</th></tr>`;
-    D.owners.forEach(o => {
+    $("bench").innerHTML = D.owners.map(o => {
       const ps = [...o.players].sort((a,b) => a.rank - b.rank);
-      const cut = ps[N - 1];
-      if (!cut) { h += `<tr><td class="l">${oname(o.name)}</td><td class="l lead" colspan="2">Fewer than ${N} players, so everyone counts.</td></tr>`; return; }
-      const benchHTML = ps.slice(N).map(p => {
-        const gap = cut.points - p.points;
-        const need = gap <= 0 ? "level: any points put him in" : `${f1(gap)} behind`;
-        const cls = gap <= 0 ? "close" : gap <= 10 ? "near" : "far";
-        return `<span class="bchip ${cls}"><b>${p.name}</b> ${f1(p.points)} pts<em>${need}</em>${p.matches ? "" : '<small>yet to play</small>'}</span>`;
-      }).join("");
-      h += `<tr><td class="l">${oname(o.name)}</td><td class="l"><b>${cut.name}</b> <span class="lead">${f1(cut.points)} pts</span></td><td class="l wrapcell">${benchHTML}</td></tr>`;
-    });
-    $("bench").innerHTML = h + `</table></div><div class="hint">Only the best ${N} players score for the team. Green = level with #${N}, amber = within 10 points, grey = further back.</div>`;
+      const cut = ps[D.best_n - 1];
+      const outside = ps.slice(D.best_n);
+      let h = `<div class="card"><div style="margin-bottom:8px">${oname(o.name)}</div>`;
+      if (!cut) return h + `<div class="lead">Fewer than ${D.best_n} players, so everyone counts.</div></div>`;
+      h += `<div class="lead" style="margin-bottom:8px">On the bubble (#${D.best_n}): <b style="color:var(--ink)">${cut.name}</b>, ${f1(cut.points)} pts</div>`;
+      h += `<table><tr><th class="l">#</th><th class="l">Player</th><th>Pts</th><th>Needs</th></tr>`
+        + outside.map(p => { const gap = cut.points - p.points;
+            return `<tr><td class="l">${p.rank}</td><td class="l">${p.name}${p.matches ? "" : ' <span class="lead">yet to play</span>'}</td><td>${f1(p.points)}</td><td>${gap <= 0 ? "level, on the edge" : "+" + f1(gap)}</td></tr>`; }).join("")
+        + `</table><div class="hint">"Needs" = points to draw level with #${D.best_n}.</div></div>`;
+      return h;
+    }).join("");
   })();
 
   /* squad table */
@@ -495,7 +425,7 @@ function main(D){
     ["rank","#", p=>rankOf(p), p=>rankOf(p)],
     ["name","Player", p=>p.name, p=>`<b>${p.name}</b>${formIcon(p)}${p.counts?"":' <span class="lead">bench</span>'}${p.cricinfo && p.cricinfo!==p.name ? `<div class="lead">${p.cricinfo}</div>` : ""}`, "l"],
     ["owner","Team", p=>p.owner, p=>oname(p.owner), "l"],
-    ["team","Franchise", p=>p.team, p=>p.team || "–", "l"],
+    ["team","State", p=>p.team, p=>p.team || "–", "l"],
     ["matches","M", p=>p.matches, p=>p.matches],
     ["points","Pts", p=>p.points, p=>`<b>${f1(p.points)}</b>`],
     ["ppm","Pts/M", p=>p.matches ? p.points/p.matches : -1, p=>p.matches ? f1(p.points/p.matches) : "–"],
@@ -514,7 +444,7 @@ function main(D){
     ["stumpings","St", p=>S(p).stumpings, p=>S(p).stumpings],
   ];
   function games(p){
-    if (!p.games.length) return '<span class="lead">No ILT20 appearance yet.</span>';
+    if (!p.games.length) return '<span class="lead">No SMAT appearance yet.</span>';
     return `<table class="games"><tr><th class="l">Matchday</th><th class="l">Match</th><th>Pts</th><th>Wkts</th><th>Dots</th><th>Overs</th><th>Runs given</th><th>Bat: runs (balls)</th><th>4s</th><th>6s</th><th>Ct</th><th>RO</th><th>St</th></tr>` +
       p.games.map(g => `<tr><td class="l">${mdLabel(g.date)}</td><td class="l">${g.match}</td><td><b>${f1(g.points)}</b></td>
         <td>${g.wickets}</td><td>${g.dots}</td><td>${g.balls_bowled ? ov(g.balls_bowled) : "–"}</td><td>${g.balls_bowled ? g.conceded : "–"}</td>
@@ -556,7 +486,7 @@ function main(D){
   (function debut(){
     const list = ALLP.filter(p => p.matches === 0).sort((a,b) => b.stateMatches - a.stateMatches);
     $("debut").innerHTML = list.length
-      ? `<tr><th class="l">Player</th><th class="l">Team</th><th class="l">Franchise</th><th>Franchise's matches so far</th></tr>`
+      ? `<tr><th class="l">Player</th><th class="l">Team</th><th class="l">State</th><th>State's matches so far</th></tr>`
         + list.map(p => `<tr><td class="l"><b>${p.name}</b></td><td class="l">${oname(p.owner)}</td><td class="l">${p.team || '<span class="lead">unknown</span>'}</td><td>${p.team ? p.stateMatches : "–"}</td></tr>`).join("")
       : '<tr><td class="l">Everyone has played at least once. 🎉</td></tr>';
   })();
@@ -584,7 +514,7 @@ function main(D){
   const P = D.points;
   $("rules").innerHTML = `Dot ball ${P.dot} · Wicket ${P.wicket} · Four ${P.four} · Six ${P.six} · Catch ${P.catch} · Run-out ${P.runout_shared} shared / ${P.runout_direct} direct · Stumping ${P.stumping}.
     Runs scored earn no points (shown for information only). Each team's score is the sum of its best ${D.best_n} players' season totals.
-    A matchday is any day with at least one counting match. Match 1 (Desert Vipers vs MI Emirates) does not count. Data: ESPNcricinfo scorecards.`;
+    A matchday is any day with at least one Elite match. Data: ESPNcricinfo scorecards (Elite division only).`;
 }
 load();
 </script>
